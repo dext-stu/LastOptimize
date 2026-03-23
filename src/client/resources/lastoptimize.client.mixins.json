@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "top.dext.lastoptimize.mixin.client",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"BlockEntityRenderDispatcherMixin",
+		"EntityRendererMixin",
+		"GameRendererMixin",
+		"ParticleManagerMixin",
+		"WorldRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

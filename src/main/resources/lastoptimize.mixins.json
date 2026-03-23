@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"package": "top.dext.lastoptimize.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"AbstractBlockStateCollisionMixin",
+		"AbstractBlockStateRedstoneMixin",
+		"ChunkGeneratorStructureMixin",
+		"EntityCollisionMixin",
+		"HungerManagerMixin",
+		"MobEntityAiMixin",
+		"NoiseChunkGeneratorMixin",
+		"PlayerEntityMixin",
+		"ServerWorldSpawnMixin",
+		"WorldTickSchedulerMixin",
+		"ZombieAttackMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
