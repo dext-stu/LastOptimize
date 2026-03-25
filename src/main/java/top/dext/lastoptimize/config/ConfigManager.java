@@ -73,6 +73,15 @@ public final class ConfigManager {
         save();
     }
 
+    public static synchronized boolean isHudEnabled() {
+        return config.hudEnabled;
+    }
+
+    public static synchronized void setHudEnabled(boolean enabled) {
+        config.hudEnabled = enabled;
+        save();
+    }
+
     public static Path getConfigPath() {
         return CONFIG_PATH;
     }

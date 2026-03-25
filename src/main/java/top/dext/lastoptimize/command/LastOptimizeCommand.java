@@ -18,11 +18,15 @@ public final class LastOptimizeCommand {
             literal("lastoptimize")
                 .then(literal("status").executes(context -> {
                     context.getSource().sendFeedback(
-                        () -> Text.literal("LastOptimize tier = " + ConfigManager.getTier().id()),
+                        () -> Text.literal("LastOptimize tier = " + ConfigManager.getTier().id() + ", hud = " + (ConfigManager.isHudEnabled() ? "on" : "off")),
                         false
                     );
                     return 1;
                 }))
+                .then(literal("hud")
+                    .then(literal("on").executes(context -> setHud(context.getSource(), true)))
+                    .then(literal("off").executes(context -> setHud(context.getSource(), false)))
+                )
                 .then(literal("set")
                     .then(setNode(OptimizationTier.LITE))
                     .then(setNode(OptimizationTier.NORMAL))
@@ -41,5 +45,14 @@ public final class LastOptimizeCommand {
             );
             return tier.ordinal() + 1;
         });
+    }
+
+    private static int setHud(ServerCommandSource source, boolean enabled) {
+        ConfigManager.setHudEnabled(enabled);
+        source.sendFeedback(
+            () -> Text.literal("LastOptimize HUD " + (enabled ? "enabled" : "disabled") + " (" + ConfigManager.getConfigPath() + ")"),
+            true
+        );
+        return enabled ? 1 : 0;
     }
 }

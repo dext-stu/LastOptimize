@@ -18,19 +18,24 @@ public final class LastOptimizeHud {
             return;
         }
 
-        if (ConfigManager.getTier() == OptimizationTier.STRICT) {
+        OptimizationTier tier = ConfigManager.getTier();
+        if (tier == OptimizationTier.STRICT) {
             int width = client.getWindow().getScaledWidth();
             int height = client.getWindow().getScaledHeight();
             drawContext.fill(0, 0, width, height, 0xFF000000);
         }
 
-        String tier = ConfigManager.getTier().id();
+        if (!ConfigManager.isHudEnabled()) {
+            return;
+        }
+
+        String tierId = tier.id();
         int fps = client.getCurrentFps();
         double tps = LastOptimizeModClient.getDisplayedTps();
         String tpsText = tps < 0.0D ? "N/A" : String.format(Locale.ROOT, "%.1f", tps);
 
         drawContext.fill(6, 6, 140, 44, 0x90000000);
-        drawContext.drawTextWithShadow(client.textRenderer, Text.literal("LastOptimize [" + tier + "]"), 10, 10, 0xFFFFFF);
+        drawContext.drawTextWithShadow(client.textRenderer, Text.literal("LastOptimize [" + tierId + "]"), 10, 10, 0xFFFFFF);
         drawContext.drawTextWithShadow(client.textRenderer, Text.literal("FPS " + fps), 10, 22, 0x7CFFB0);
         drawContext.drawTextWithShadow(client.textRenderer, Text.literal("TPS " + tpsText), 74, 22, 0xFFE082);
     }

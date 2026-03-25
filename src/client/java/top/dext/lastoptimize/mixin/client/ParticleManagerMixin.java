@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import top.dext.lastoptimize.LastOptimizeModClient;
 import top.dext.lastoptimize.config.ConfigManager;
 import top.dext.lastoptimize.config.OptimizationTier;
 
@@ -33,7 +34,7 @@ public abstract class ParticleManagerMixin {
 
     @Inject(method = "addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)Lnet/minecraft/client/particle/Particle;", at = @At("HEAD"), cancellable = true)
     private void lastoptimize$cancelEffectParticle(ParticleEffect parameters, double x, double y, double z, double velocityX, double velocityY, double velocityZ, CallbackInfoReturnable<Particle> cir) {
-        if (ConfigManager.getTier().atLeast(OptimizationTier.NORMAL)) {
+        if (!LastOptimizeModClient.shouldSpawnParticle(x, y, z)) {
             cir.setReturnValue(null);
         }
     }
